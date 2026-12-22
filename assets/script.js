@@ -7,13 +7,13 @@
 
   /* ── i18n (EN / ID) ─────────────────────────────────────────── */
   const I18N = {
-    en: { share: "Share", fromBali: "from Bali", code: "Code", social: "Social", openSocial: "Open Social", appearance: "Appearance",
+    en: { share: "Share", fromBali: "from Bali", code: "Code", social: "Social", openSocial: "Open Social", referral: "Referral", dSible: "Free mobile AI mining", dAmb: "My Sible ambassador page", dLong: "Daily LONG token mining", dProx: "Proxy service", dAge: "Telegram account age rewards", dAgent: "Free AI API key", appearance: "Appearance",
           primary: "Primary", email: "Email", copy: "Copy", light: "Light", auto: "Auto", dark: "Dark",
           madeWith: "Made with", inBali: "in Bali, Indonesia", openLink: "open link", theme: "theme", language: "language",
           sharePage: "Share this page", shareVia: "Share via…", copyLink: "Copy link", close: "Close",
           linkCopied: "Link copied", emailCopied: "Email copied", longPress: "Long-press to copy",
           roles: ["Tech enthusiast", "Android developer", "Open source contributor", "Web3 explorer"] },
-    id: { share: "Bagikan", fromBali: "dari Bali", code: "Kode", social: "Sosial", openSocial: "Sosial Terbuka", appearance: "Tampilan",
+    id: { share: "Bagikan", fromBali: "dari Bali", code: "Kode", social: "Sosial", openSocial: "Sosial Terbuka", referral: "Referral", dSible: "Mining AI gratis di HP", dAmb: "Halaman ambassador Sible saya", dLong: "Mining token LONG harian", dProx: "Layanan proxy", dAge: "Reward dari umur akun Telegram", dAgent: "API key AI gratis", appearance: "Tampilan",
           primary: "Utama", email: "Email", copy: "Salin", light: "Terang", auto: "Otomatis", dark: "Gelap",
           madeWith: "Dibuat dengan", inBali: "di Bali, Indonesia", openLink: "buka tautan", theme: "tema", language: "bahasa",
           sharePage: "Bagikan halaman ini", shareVia: "Bagikan lewat…", copyLink: "Salin tautan", close: "Tutup",
@@ -28,7 +28,7 @@
   const t = (k) => (I18N[lang] || I18N.en)[k];
   const applyLang = () => {
     root.lang = lang;
-    $$("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
+    $$("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n) ?? el.textContent; });
     $("#langBtn").textContent = lang === "en" ? "ID" : "EN";
     $("#langBtn").setAttribute("aria-label", lang === "en" ? "Ganti ke Bahasa Indonesia" : "Switch to English");
   };
