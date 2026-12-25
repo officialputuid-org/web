@@ -57,6 +57,26 @@ addEventListener('resize', spy);
 spy();
 
 /* Copy with popup */
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {}
+  /* Fallback for in-app and older mobile browsers */
+  const area = document.createElement('textarea');
+  area.value = text;
+  area.readOnly = true; // keeps the phone keyboard closed
+  area.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px';
+  document.body.append(area);
+  area.select();
+  area.setSelectionRange(0, text.length); // iOS
+  let ok = false;
+  try {
+    ok = document.execCommand('copy');
+  } catch {}
+  area.remove();
+  return ok;
+}
 const toast = document.getElementById('toast');
 let toastTimer;
 $$('[data-copy]').forEach((button) => {
@@ -64,12 +84,7 @@ $$('[data-copy]').forEach((button) => {
     const value = button.dataset.copy;
     const isMail = value.includes('@');
     const name = isMail ? 'Email' : button.closest('.r').querySelector('b').textContent;
-    let ok = true;
-    try {
-      await navigator.clipboard.writeText(value);
-    } catch {
-      ok = false;
-    }
+    const ok = await copyText(value);
 
     const title = document.createElement('strong');
     const detail = document.createElement('span');

@@ -18,6 +18,41 @@
 :root[data-mode="dark"] {
   color-scheme: dark;
 }
+/* Browsers without light-dark() (iOS < 17.5, Chrome < 123): without this, popups have no background */
+@supports not (color: light-dark(#000, #fff)) {
+  :root {
+    --bg: #f8f9ff;
+    --surface: #fff;
+    --on: #191c22;
+    --muted: #545965;
+    --primary: #2457b8;
+    --on-primary: #fff;
+    --tonal: #dde7ff;
+    --line: #dfe2ec;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-mode="light"]) {
+      --bg: #101319;
+      --surface: #1a1e26;
+      --on: #e3e5ee;
+      --muted: #aeb3c0;
+      --primary: #adc6ff;
+      --on-primary: #062e6f;
+      --tonal: #263a63;
+      --line: #2d323d;
+    }
+  }
+  :root[data-mode="dark"] {
+    --bg: #101319;
+    --surface: #1a1e26;
+    --on: #e3e5ee;
+    --muted: #aeb3c0;
+    --primary: #adc6ff;
+    --on-primary: #062e6f;
+    --tonal: #263a63;
+    --line: #2d323d;
+  }
+}
 /* Base */
 * {
   box-sizing: border-box;
@@ -228,9 +263,6 @@ div.r.wallet {
 .wallet > span {
   flex-basis: 0;
 }
-.wallet button {
-  flex-basis: 100%;
-}
 .r button.done {
   background: var(--primary);
   color: var(--on-primary);
@@ -306,6 +338,14 @@ div.r.wallet {
   .list.two .r > svg,
   .list.two .r > i {
     width: 18px;
+  }
+  .list.two .wallet {
+    grid-column: 1 / -1;
+  }
+  .wallet small {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.45;
   }
   #contact .r {
     gap: 10px;
@@ -485,6 +525,8 @@ h2.sub {
 }
 .acts button {
   flex: 1;
+  min-width: 0;
+  padding-inline: 8px;
 }
 dialog {
   margin: auto;
@@ -502,8 +544,9 @@ dialog::backdrop {
 dialog img {
   display: block;
   width: 100%;
+  max-width: 55vh; /* fits on landscape phones */
   height: auto;
-  margin: 12px 0;
+  margin: 12px auto;
   border-radius: 16px;
 }
 dialog code {
