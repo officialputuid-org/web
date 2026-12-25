@@ -1,19 +1,170 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>404 | officialputuid</title>
-<link rel="icon" href="/assets/favicon-32.png">
-<link rel="stylesheet" href="/assets/style.css">
-<script>try{const t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.mode=t}catch(e){}</script>
-</head>
-<body>
-<main style="text-align:center;padding:20vh 24px">
-<h1>404</h1>
-<p class="note">Page not found. Halaman tidak ditemukan.</p>
-<div class="cta" style="justify-content:center"><a href="/">officialputuid</a></div>
-</main>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#101319" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f8f9ff" media="(prefers-color-scheme: light)" />
+    <meta name="robots" content="noindex" />
+    <title>404 | officialputuid</title>
+    <link rel="icon" href="/assets/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32" />
+    <script>
+      try {
+        const t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark") document.documentElement.dataset.mode = t;
+      } catch (e) {}
+    </script>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400..700&display=swap"
+    />
+    <link rel="stylesheet" href="/assets/style.css" />
+    <style>
+      body {
+        min-height: 100vh;
+        min-height: 100svh;
+        display: grid;
+        place-items: center;
+        padding: 24px 16px;
+        text-align: center;
+      }
+      .lost {
+        width: 100%;
+        max-width: 480px;
+        padding: 0;
+      }
+      .code {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+        font-size: clamp(5rem, 28vw, 9rem);
+        font-weight: 700;
+        line-height: 1;
+        color: var(--primary);
+      }
+      .code img {
+        width: 0.8em;
+        height: 0.8em;
+        border-radius: 32%;
+        object-fit: cover;
+        background: var(--tonal);
+        rotate: -8deg;
+        animation: float 3.5s ease-in-out infinite;
+      }
+      .lost h1 {
+        font-size: 1.6rem;
+      }
+      .lost .note {
+        margin: 8px 0 16px;
+      }
+      .path {
+        display: inline-block;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        padding: 6px 14px;
+        font-size: 0.8rem;
+        color: var(--muted);
+        background: var(--surface);
+        border: 1px dashed var(--line);
+        border-radius: 99px;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 24px;
+      }
+      .actions a,
+      .actions button {
+        padding: 11px 22px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        border-radius: 99px;
+      }
+      .actions a {
+        background: var(--primary);
+        color: var(--on-primary);
+      }
+      .shortcuts {
+        margin-top: 32px;
+        padding-top: 24px;
+        border-top: 1px solid var(--line);
+      }
+      .shortcuts p {
+        margin-bottom: 12px;
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+      .shortcuts div {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+      }
+      .shortcuts a {
+        padding: 8px 16px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        transition: background 0.2s;
+      }
+      .shortcuts a:hover {
+        background: var(--tonal);
+      }
+      @keyframes float {
+        50% {
+          translate: 0 -10px;
+          rotate: 8deg;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="lost">
+      <div class="code" role="img" aria-label="404">
+        <span aria-hidden="true">4</span><img src="/assets/avatar.jpg" alt="" /><span aria-hidden="true">4</span>
+      </div>
+      <h1 data-id="Halaman tidak ditemukan">Page not found</h1>
+      <p class="note" data-id="Link ini mungkin salah ketik atau sudah dipindahkan.">
+        This link may be mistyped or has moved.
+      </p>
+      <code class="path" id="path"></code>
+      <div class="actions">
+        <a href="/" data-id="Ke beranda">Back to home</a>
+        <button id="back" type="button" data-id="Kembali" hidden>Go back</button>
+      </div>
+      <div class="shortcuts">
+        <p data-id="Atau langsung ke:">Or jump to:</p>
+        <div>
+          <a href="/#code" data-id="Kode">Code</a>
+          <a href="/#social" data-id="Media sosial">Social media</a>
+          <a href="/#projects" data-id="Proyek">Projects</a>
+          <a href="/#contact" data-id="Kontak">Contact</a>
+          <a href="/#support" data-id="Dukung Saya">Support Me</a>
+        </div>
+      </div>
+    </main>
+    <script>
+      document.getElementById("path").textContent = location.pathname;
+
+      const back = document.getElementById("back");
+      back.hidden = history.length < 2;
+      back.onclick = () => history.back();
+
+      try {
+        if (localStorage.getItem("lang") === "id") {
+          document.documentElement.lang = "id";
+          document.querySelectorAll("[data-id]").forEach((el) => (el.textContent = el.dataset.id));
+        }
+      } catch (e) {}
+    </script>
+  </body>
 </html>
